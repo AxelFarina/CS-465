@@ -2108,6 +2108,60 @@
           ]
         },
         {
+          "name": "Update the trip with a price that is not a number",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/trips/TEST270101",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips",
+                "TEST270101"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "perPerson",
+                  "value": "free",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Returns a message\", () => {",
+                  "    pm.expect(pm.response.json().message).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "The update was saved",
           "request": {
             "method": "GET",
@@ -2136,9 +2190,10 @@
                   "pm.test(\"Status is 200\", () => {",
                   "    pm.response.to.have.status(200);",
                   "});",
-                  "pm.test(\"Name is the new one and the resort is the same\", () => {",
+                  "pm.test(\"The good update is there and the bad one is not\", () => {",
                   "    pm.expect(pm.response.json()[0].name).to.eql('Most Excellent Test Reef');",
                   "    pm.expect(pm.response.json()[0].resort).to.eql('Test Resort, 3 stars');",
+                  "    pm.expect(pm.response.json()[0].perPerson).to.eql('125.50');",
                   "});"
                 ]
               }
