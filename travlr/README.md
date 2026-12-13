@@ -19,7 +19,7 @@ MEAN stack travel booking application for SNHU CS-465 by Axel Farina.
 
 ## Run it
 
-You need Node.js and a MongoDB server on this computer (port 27017).
+You need Node.js (20.19+, 22.12+, or 24+) and a MongoDB server on this computer (port 27017).
 
 1. If there is no `.env` file in this folder, copy `.env.example` to `.env` and fill in the values.
 2. Install the packages: `npm install`
@@ -31,7 +31,7 @@ You need Node.js and a MongoDB server on this computer (port 27017).
 ## Accounts
 
 - **Administrator:** the server creates one the first time it starts, from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`. Use those to log in to the admin site.
-- **Customer:** use Sign up on the customer website. Everyone who signs up is a customer, and customers can't use the admin site.
+- **Customer:** use Sign up on the customer website. Everyone who signs up is a customer, and customers can't use the admin site. An administrator can set a new password for a customer who forgot theirs, on the Customers page.
 
 ## Add a trip image
 

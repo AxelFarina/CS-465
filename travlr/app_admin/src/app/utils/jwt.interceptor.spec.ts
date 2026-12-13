@@ -55,13 +55,11 @@ describe('JwtInterceptor', () => {
     expect(navigate).toHaveBeenCalledWith(['/login'], { queryParams: { expired: true } });
   });
 
-  it('adds nothing to login and register', () => {
+  it('adds nothing to login', () => {
     localStorage.setItem('travlr-token', mockToken());
-    for (const endpoint of ['/login', '/register']) {
-      http.post(api + endpoint, {}).subscribe();
-      const req = httpMock.expectOne(api + endpoint);
-      expect(req.request.headers.has('Authorization')).toBe(false);
-      req.flush({});
-    }
+    http.post(api + '/login', {}).subscribe();
+    const req = httpMock.expectOne(api + '/login');
+    expect(req.request.headers.has('Authorization')).toBe(false);
+    req.flush({});
   });
 });

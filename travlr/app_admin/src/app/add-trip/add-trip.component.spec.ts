@@ -38,7 +38,9 @@ describe('AddTripComponent', () => {
     expect(component.addForm.valid).toBe(true);
   });
 
-  it('rejects a price or a length in the wrong form', () => {
+  it('rejects a code, price, or length in the wrong form', () => {
+    component.addForm.patchValue({ ...mockForm, code: 'TEST/1#' });
+    expect(component.addForm.valid).toBe(false);
     component.addForm.patchValue({ ...mockForm, perPerson: 'free' });
     expect(component.addForm.valid).toBe(false);
     component.addForm.patchValue({ ...mockForm, length: 'a week' });

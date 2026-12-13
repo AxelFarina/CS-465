@@ -25,22 +25,23 @@ const usersList = async (req, res) => {
 };
 
 // PUT: /users/:userId - changes a customer's name and email
+// A password is optional, for a customer who forgot theirs
 const usersUpdate = async (req, res) => {
-    const { name, email } = req.body;
+    const { name, email, password } = req.body;
     if (typeof name !== 'string' || !name.trim() || !User.isEmail(email)) {
         return res
             .status(400)
             .json({ message: 'A name and a valid email address are required' });
     }
+    if (password && (typeof password !== 'string' || password.length < 8)) {
+        return res
+            .status(400)
+            .json({ message: 'The password needs at least 8 characters' });
+    }
 
     try {
         const q = await User
-            .findOneAndUpdate(
-                { _id: req.params.userId, role: { $ne: 'admin' } },
-                { name: name.trim(), email: email.trim().toLowerCase() },
-                { new: true }
-            )
-            .select(customerFields)
+            .findOne({ _id: req.params.userId, role: { $ne: 'admin' } })
             .exec();
 
         if (!q) {
@@ -48,9 +49,15 @@ const usersUpdate = async (req, res) => {
                 .status(404)
                 .json({ message: 'Customer not found' });
         }
+        q.name = name.trim();
+        q.email = email.trim().toLowerCase();
+        if (password) {
+            q.setPassword(password);
+        }
+        await q.save();
         return res
             .status(200)
-            .json(q);
+            .json({ _id: q._id, name: q.name, email: q.email }); // never the hash or salt
     } catch (err) {
         if (err.code === 11000) { // The unique email index rejected it
             return res

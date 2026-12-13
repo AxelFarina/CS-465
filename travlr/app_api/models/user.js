@@ -52,7 +52,7 @@ userSchema.methods.generateJWT = function () {
 
 // Quick check that a value looks like an email address
 userSchema.statics.isEmail = (value) =>
-    typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
 const User = mongoose.model('users', userSchema);
 module.exports = User;

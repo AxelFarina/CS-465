@@ -11,6 +11,9 @@
                 <div *ngIf="f['code'].errors['required']">
                     Trip Code is required
                 </div>
+                <div *ngIf="f['code'].errors['pattern']">
+                    Code can only use letters, numbers, and dashes
+                </div>
             </div>
         </div>
 

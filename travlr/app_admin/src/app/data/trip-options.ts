@@ -10,5 +10,6 @@ export const images = [
 ];
 
 // The same rules as the trip schema, so a mistake shows before it is sent
+export const codePattern = /^[A-Za-z0-9-]+$/;
 export const lengthPattern = /^\d+ nights? \/ \d+ days?$/;
 export const pricePattern = /^\d+(\.\d{1,2})?$/;

@@ -33,7 +33,10 @@ const loadUser = (req, res, next) => {
 // Sends the visitor to the login page first, and back here afterwards
 const requireLogin = (req, res, next) => {
     if (!res.locals.user) {
-        const back = req.method === 'GET' ? req.originalUrl : '/checkout';
+        let back = req.originalUrl;
+        if (req.method === 'POST') { // go back to the page that has the button
+            back = req.path.endsWith('/cancel') ? '/reservations' : '/checkout';
+        }
         return res.redirect('/login?next=' + encodeURIComponent(back));
     }
     next();

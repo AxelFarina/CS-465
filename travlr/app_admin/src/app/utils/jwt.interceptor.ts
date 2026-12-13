@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { Observable, catchError, throwError } from 'rxjs';
 import { AuthenticationService } from '../services/authentication.service';
 
-// Adds the JWT to every API call except login and register
+// Adds the JWT to every API call except login
 @Injectable()
 export class JwtInterceptor implements HttpInterceptor {
 
@@ -16,8 +16,8 @@ export class JwtInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // console.log('Interceptor::URL' + request.url);
-    // The service sends full URLs, so look at how they end
-    const isAuthAPI = request.url.endsWith('/login') || request.url.endsWith('/register');
+    // The service sends full URLs, so look at how this one ends
+    const isAuthAPI = request.url.endsWith('/login');
 
     // A wrong password is handled by the login page itself
     if (isAuthAPI) {

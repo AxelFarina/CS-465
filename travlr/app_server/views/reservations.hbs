@@ -19,7 +19,7 @@
 						<tr><th>Resort</th><td>{{this.trip.resort}}</td></tr>
 						<tr><th>Travelers</th><td>{{this.travelers}}</td></tr>
 						<tr><th>Total</th><td>{{money this.total}} ({{money this.perPerson}} each)</td></tr>
-						<tr><th>Booked on</th><td>{{longDate this.bookedOn}}</td></tr>
+						<tr><th>Booked on</th><td>{{bookedDate this.bookedOn}}</td></tr>
 					</table>
 					{{#unless this.departed}}
 					<form class="inline" action="/reservations/{{this._id}}/cancel" method="post"

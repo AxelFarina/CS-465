@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
 import { TripDataService } from '../services/trip-data.service';
-import { categories, images, lengthPattern, pricePattern } from '../data/trip-options';
+import { categories, codePattern, images, lengthPattern, pricePattern } from '../data/trip-options';
 import { errorMessage } from '../utils/error-message';
 
 @Component({
@@ -30,7 +30,7 @@ export class AddTripComponent implements OnInit {
   ngOnInit() {
     this.addForm = this.formBuilder.group({
       _id: [],
-      code: ['', Validators.required],
+      code: ['', [Validators.required, Validators.pattern(codePattern)]],
       name: ['', Validators.required],
       category: ['', Validators.required],
       location: ['', Validators.required],
