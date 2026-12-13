@@ -1,3 +1,11 @@
+// Bring in the contents of the .env file (JWT_SECRET)
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
+
+// Without the secret no token can be signed or checked, so stop here
+if (!process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET is missing. Add it to the .env file in the travlr folder.');
+}
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -15,6 +23,10 @@ var handlebars = require('hbs');
 // Bring in the database
 require('./app_api/models/db');
 
+// Wire in our authentication module
+var passport = require('passport');
+require('./app_api/config/passport');
+
 var app = express();
 
 // view engine setup
@@ -30,11 +42,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
 
 // Enable CORS
 app.use('/api', (req, res, next) => {
   res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
   next();
 });
@@ -48,6 +61,16 @@ app.use('/api', apiRouter);
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
+});
+
+// Catch unauthorized error and create 401
+app.use((err, req, res, next) => {
+  if (err.name === 'UnauthorizedError') {
+    return res
+      .status(401)
+      .json({ message: err.name + ': ' + err.message });
+  }
+  next(err); // anything else goes to the error handler below
 });
 
 // error handler
