@@ -1,0 +1,39 @@
+<div class="box">
+	<div>
+		<div class="body">
+			<h1>Your Reservations</h1>
+			{{#if booked}}<p class="success" role="status">{{booked.trip.name}} is booked. Your itinerary is below.</p>{{/if}}
+			{{#if reservations.length}}
+			<ul id="sites">
+				{{#each reservations}}
+				{{#if this.trip}}
+				<li class="reservation">
+					<a href="/travel/{{this.trip.code}}"><img src="/images/{{this.trip.image}}" alt="{{this.trip.name}}"></a>
+					<h2><a href="/travel/{{this.trip.code}}">{{this.trip.name}}</a></h2>
+					<p class="facts">{{#if this.departed}}This trip has departed.{{else}}{{this.daysLeft}} days to go{{/if}}</p>
+					<table class="facts">
+						<tr><th>Check in</th><td>{{longDate this.trip.start}}</td></tr>
+						<tr><th>Check out</th><td>{{longDate this.checkOut}}</td></tr>
+						<tr><th>Length</th><td>{{this.trip.length}}</td></tr>
+						<tr><th>Location</th><td>{{this.trip.location}}</td></tr>
+						<tr><th>Resort</th><td>{{this.trip.resort}}</td></tr>
+						<tr><th>Travelers</th><td>{{this.travelers}}</td></tr>
+						<tr><th>Total</th><td>{{money this.total}} ({{money this.perPerson}} each)</td></tr>
+						<tr><th>Booked on</th><td>{{longDate this.bookedOn}}</td></tr>
+					</table>
+					{{#unless this.departed}}
+					<form class="inline" action="/reservations/{{this._id}}/cancel" method="post"
+						onsubmit="return confirm('Cancel this reservation?')">
+						<button type="submit" class="link">Cancel reservation</button>
+					</form>
+					{{/unless}}
+				</li>
+				{{/if}}
+				{{/each}}
+			</ul>
+			{{else}}
+			<p>You don't have any reservations yet. <a href="/travel">Find a trip</a>.</p>
+			{{/if}}
+		</div>
+	</div>
+</div>

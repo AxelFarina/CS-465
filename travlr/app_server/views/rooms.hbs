@@ -1,0 +1,17 @@
+<div class="box">
+	<div>
+		<div class="body">
+			<h1>Rooms</h1>
+			<ul id="rooms">
+				{{#each rooms}}
+				<li>
+					<img src="/images/{{this.image}}" alt="{{this.name}}">
+					<h2>{{this.name}}</h2>
+					<p>{{this.description}}</p>
+					<span class="rate">{{money this.rate}} / night</span>
+				</li>
+				{{/each}}
+			</ul>
+		</div>
+	</div>
+</div>

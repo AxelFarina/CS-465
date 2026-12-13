@@ -1,14 +1,42 @@
 const mongoose = require('mongoose');
 const Trip = require('../models/travlr'); // Register model
 const Model = mongoose.model('trips');
+const Reservation = require('../models/reservation');
 
 // GET: /trips - lists all the trips
+// Optional filters: /trips?location=mexico&maxPrice=1500
 // Regardless of outcome, response must include HTML status code
 // and JSON message to the requesting client
 const tripsList = async (req, res) => {
+    const { location, maxPrice } = req.query;
+    const filter = {}; // No filter, return all records
+
+    if (typeof location === 'string' && location.trim()) {
+        // Escape the special characters, so the text is matched as typed
+        const text = location.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const match = { $regex: text, $options: 'i' };
+        filter.$or = [{ location: match }, { resort: match }, { name: match }];
+    }
+
+    if (maxPrice) {
+        if (!(Number(maxPrice) >= 0)) {
+            return res
+                .status(400)
+                .json({ message: 'maxPrice must be a number' });
+        }
+        // perPerson is stored as text, so turn it into a number to compare
+        filter.$expr = {
+            $lte: [
+                { $convert: { input: '$perPerson', to: 'double', onError: Infinity } },
+                Number(maxPrice)
+            ]
+        };
+    }
+
     try {
         const q = await Model
-            .find({}) // No filter, return all records
+            .find(filter)
+            .sort({ start: 1 })
             .exec();
 
         // Uncomment the following line to show results of querey
@@ -68,6 +96,8 @@ const tripsAddTrip = async (req, res) => {
     const newTrip = new Trip({
         code: req.body.code,
         name: req.body.name,
+        category: req.body.category,
+        location: req.body.location,
         length: req.body.length,
         start: req.body.start,
         resort: req.body.resort,
@@ -88,7 +118,13 @@ const tripsAddTrip = async (req, res) => {
                 .status(201)
                 .json(q);
         }
-    } catch (err) { // Missing or invalid field, so nothing was saved
+    } catch (err) {
+        if (err.code === 11000) { // The unique code index rejected it
+            return res
+                .status(409)
+                .json({ message: `Trip code ${req.body.code} is already in use` });
+        }
+        // Missing or invalid field, so nothing was saved
         return res
             .status(400)
             .json({ message: err.message });
@@ -111,6 +147,8 @@ const tripsUpdateTrip = async (req, res) => {
                 {
                     code: req.body.code,
                     name: req.body.name,
+                    category: req.body.category,
+                    location: req.body.location,
                     length: req.body.length,
                     start: req.body.start,
                     resort: req.body.resort,
@@ -131,7 +169,13 @@ const tripsUpdateTrip = async (req, res) => {
                 .status(201)
                 .json(q);
         }
-    } catch (err) { // Invalid field, so nothing was updated
+    } catch (err) {
+        if (err.code === 11000) { // The new code belongs to another trip
+            return res
+                .status(409)
+                .json({ message: `Trip code ${req.body.code} is already in use` });
+        }
+        // Invalid field, so nothing was updated
         return res
             .status(400)
             .json({ message: err.message });
@@ -143,6 +187,14 @@ const tripsUpdateTrip = async (req, res) => {
 // and JSON message to the requesting client
 const tripsDeleteTrip = async (req, res) => {
     try {
+        // Customers are counting on a booked trip, so it can't be deleted
+        const trip = await Model.findOne({ 'code': req.params.tripCode }).exec();
+        if (trip && await Reservation.exists({ trip: trip._id })) {
+            return res
+                .status(409)
+                .json({ message: `Trip ${req.params.tripCode} has reservations. Cancel them first.` });
+        }
+
         const q = await Model
             .findOneAndDelete({ 'code': req.params.tripCode })
             .exec();

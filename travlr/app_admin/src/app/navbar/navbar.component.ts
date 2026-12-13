@@ -22,8 +22,8 @@ export class NavbarComponent implements OnInit {
     return this.authenticationService.isLoggedIn();
   }
 
-  // The Log Out link also goes back to the trip list, so an open
-  // add or edit form closes when the user logs out
+  // The Log Out link also opens the login page, so the page that was
+  // open closes when the user logs out
   public onLogout(): void {
     return this.authenticationService.logout();
   }

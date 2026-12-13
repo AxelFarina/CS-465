@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Trip } from '../models/trip';
 import { TripDataService } from '../services/trip-data.service';
 import { AuthenticationService } from '../services/authentication.service';
+import { errorMessage } from '../utils/error-message';
 
 @Component({
   selector: 'app-trip-card',
@@ -15,6 +16,7 @@ import { AuthenticationService } from '../services/authentication.service';
 export class TripCardComponent implements OnInit {
 
   @Input('trip') trip: any;
+  formError: string = '';
 
   // Tells the trip-listing to reload after this trip is deleted
   @Output() tripDeleted = new EventEmitter<string>();
@@ -51,7 +53,9 @@ export class TripCardComponent implements OnInit {
           this.tripDeleted.emit(trip.code);
         },
         error: (error: any) => {
-          console.log('Error: ' + error);
+          // For example, a trip that customers have booked can't be deleted
+          console.log('Error: ' + error.message);
+          this.formError = errorMessage(error);
         }
       })
   }

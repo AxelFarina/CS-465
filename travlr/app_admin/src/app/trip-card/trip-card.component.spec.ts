@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { TripCardComponent } from './trip-card.component';
@@ -73,5 +73,13 @@ describe('TripCardComponent', () => {
     buttons[0].click();
     expect(localStorage.getItem('tripCode')).toBe('GALR210214');
     expect(navigate).toHaveBeenCalledWith(['edit-trip']);
+  });
+
+  it('shows why a trip could not be deleted', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    vi.spyOn(TestBed.inject(TripDataService), 'deleteTrip').mockReturnValue(
+      throwError(() => ({ status: 409, error: { message: 'Trip GALR210214 has reservations' } })));
+    component.deleteTrip(component.trip);
+    expect(component.formError).toBe('Trip GALR210214 has reservations');
   });
 });

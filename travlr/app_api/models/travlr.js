@@ -1,13 +1,26 @@
 const mongoose = require('mongoose');
 
+// The tabs on the Travel page and in the admin site
+const categories = ['Diving', 'Beaches', 'Cruises', 'Mountains'];
+
 // Define the trip schema
 const tripSchema = new mongoose.Schema({
-    code: { type: String, required: true, index: true },
+    code: { type: String, required: true, unique: true },
     name: { type: String, required: true, index: true },
-    length: { type: String, required: true },
+    category: { type: String, required: true, enum: categories },
+    location: { type: String, required: true, index: true },
+    length: {
+        type: String,
+        required: true,
+        match: [/^\d+ nights? \/ \d+ days?$/, 'length must look like: 4 nights / 5 days']
+    },
     start: { type: Date, required: true },
     resort: { type: String, required: true },
-    perPerson: { type: String, required: true },
+    perPerson: {
+        type: String,
+        required: true,
+        match: [/^\d+(\.\d{1,2})?$/, 'perPerson must be a price such as 799.00']
+    },
     image: { type: String, required: true },
     description: { type: String, required: true }
 });

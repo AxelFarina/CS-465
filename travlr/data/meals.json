@@ -1,0 +1,5 @@
+[
+    { "name": "Seafood Special", "image": "seafoods.jpg", "description": "Salmon fried to order with lemon and the vegetables that came in that morning. Served at lunch and dinner." },
+    { "name": "Desserts", "image": "desserts.jpg", "description": "Chocolate ice cream sandwiches, fruit tarts, and a different cake each day." },
+    { "name": "Buffet", "image": "buffet.jpg", "description": "Breakfast and dinner buffets with hot dishes, salads, and a table for children. Vegetarian and gluten-free dishes are labeled." }
+]

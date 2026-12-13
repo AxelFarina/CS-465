@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthenticationService } from '../services/authentication.service';
-import { User } from '../models/user';
 
 @Component({
   selector: 'app-login',
@@ -17,7 +16,6 @@ export class LoginComponent implements OnInit {
   public formError: string = '';
 
   credentials = {
-    name: '',
     email: '',
     password: ''
   }
@@ -37,8 +35,7 @@ export class LoginComponent implements OnInit {
 
   public onLoginSubmit(): void {
     this.formError = '';
-    if (!this.credentials.email || !this.credentials.password ||
-      !this.credentials.name) {
+    if (!this.credentials.email || !this.credentials.password) {
       this.formError = 'All fields are required, please try again';
     } else {
       this.doLogin();
@@ -46,16 +43,17 @@ export class LoginComponent implements OnInit {
   }
 
   private doLogin(): void {
-    let newUser = {
-      name: this.credentials.name,
-      email: this.credentials.email
-    } as User;
-
     // Go to the trip list when the API returns a token,
     // or stay on this page and say what went wrong
-    this.authenticationService.login(newUser, this.credentials.password)
+    this.authenticationService.login(this.credentials.email, this.credentials.password)
       .subscribe({
         next: () => {
+          // Customers have accounts too, but this site is for administrators
+          if (!this.authenticationService.isLoggedIn()) {
+            this.authenticationService.logout();
+            this.formError = 'This account is not an administrator';
+            return;
+          }
           this.router.navigate(['']);
         },
         error: (error: any) => {

@@ -14,10 +14,23 @@ const register = async (req, res) => {
             .json({ message: 'All fields required' });
     }
 
+    if (!User.isEmail(req.body.email)) {
+        return res
+            .status(400)
+            .json({ message: 'Enter a valid email address' });
+    }
+    if (req.body.password.length < 8) {
+        return res
+            .status(400)
+            .json({ message: 'The password needs at least 8 characters' });
+    }
+
     try {
+        // The role is not read from the request, so everyone who
+        // registers is a customer
         const user = new User({
-            name: req.body.name,   // Set User name
-            email: req.body.email  // Set e-mail address
+            name: req.body.name.trim(),                // Set User name
+            email: req.body.email.trim().toLowerCase() // Set e-mail address
         });
         user.setPassword(req.body.password); // Set user password
         await user.save();

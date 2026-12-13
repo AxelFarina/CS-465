@@ -1,0 +1,15 @@
+<div class="box">
+	<div>
+		<div class="body" id="news">
+			<div class="articles">
+				<h1>News</h1>
+				{{#each news}}
+				<h2>{{this.title}}</h2>
+				<span class="time">{{longDate this.date}}</span>
+				{{#if this.image}}<img src="/images/{{this.image}}" alt="">{{/if}}
+				{{#each this.body}}<p>{{this}}</p>{{/each}}
+				{{/each}}
+			</div>
+		</div>
+	</div>
+</div>

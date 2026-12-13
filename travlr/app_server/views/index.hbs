@@ -1,2 +1,41 @@
-<h1>{{title}}</h1>
-<p>Welcome to {{title}}</p>
+<div id="adbox">
+	<img src="/images/sea-sound.jpg" alt="A traveler on the beach listening to a seashell">
+	<h1>Find Your Next Getaway</h1>
+	<p>
+		Reef dives, beach weeks, cruises, and mountain trips, all planned from the first night to the last. Search by place and price, book in a few clicks, and come back any time before you leave to check your itinerary.
+	</p>
+	<form class="search" action="/travel" method="get">
+		<label>Where to? <input type="text" name="location" placeholder="Mexico, Alaska, Nice..."></label>
+		<label>Most per person ($) <input type="number" name="maxPrice" min="0" step="50"></label>
+		<button type="submit" class="button">Search trips</button>
+	</form>
+</div>
+<div id="main">
+	<div class="box">
+		<div>
+			<div>
+				<h3>Latest News</h3>
+				<ul>
+					{{#each latest}}
+					<li>
+						<h4><a href="/news">{{this.title}}</a></h4>
+						<span>{{longDate this.date}}</span>
+						<p>{{this.summary}}</p>
+					</li>
+					{{/each}}
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="sidebar">
+	<div class="section">
+		<a href="/rooms"><img src="/images/rooms.png" alt="Rooms"></a>
+	</div>
+	<div class="section">
+		<a href="/travel"><img src="/images/dive-site.png" alt="Travel"></a>
+	</div>
+	<div class="section">
+		<a href="/meals"><img src="/images/food.png" alt="Food"></a>
+	</div>
+</div>

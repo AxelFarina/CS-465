@@ -56,4 +56,13 @@ describe('TripListingComponent', () => {
     button.click();
     expect(navigate).toHaveBeenCalledWith(['add-trip']);
   });
+
+  it('narrows the list with the search box and the category tabs', () => {
+    fixture.detectChanges();
+    component.searchText = 'mexico';
+    expect(component.found().map(trip => trip.code)).toEqual(['CLAR210621']);
+    component.searchText = '';
+    expect(component.inTab('Diving').length).toBe(3);
+    expect(component.inTab('Cruises').length).toBe(0);
+  });
 });

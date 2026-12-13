@@ -14,6 +14,11 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    role: { // Decides who may use the admin site
+        type: String,
+        enum: ['customer', 'admin'],
+        default: 'customer'
+    },
     hash: String,
     salt: String
 });
@@ -38,11 +43,16 @@ userSchema.methods.generateJWT = function () {
         { // Payload for our JSON Web Token
             _id: this._id,
             email: this.email,
-            name: this.name
+            name: this.name,
+            role: this.role
         },
         process.env.JWT_SECRET, // SECRET stored in .env file
         { expiresIn: '1h' }); // Token expires an hour from creation
 };
+
+// Quick check that a value looks like an email address
+userSchema.statics.isEmail = (value) =>
+    typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
 const User = mongoose.model('users', userSchema);
 module.exports = User;

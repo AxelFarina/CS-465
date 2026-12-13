@@ -2,6 +2,8 @@ export var trips = [
   {
     "code": "GALR210214",
     "name": "Gale Reef",
+    "category": "Diving",
+    "location": "Nassau, Bahamas",
     "length": "4 nights / 5 days",
     "start": "2021-02-14T08:00:00Z",
     "resort": "Emerald Bay, 3 stars",
@@ -12,6 +14,8 @@ export var trips = [
   {
     "code": "DAWR210315",
     "name": "Dawson's Reef",
+    "category": "Diving",
+    "location": "Belize City, Belize",
     "length": "4 nights / 5 days",
     "start": "2021-03-15T08:00:00Z",
     "resort": "Blue Lagoon, 4 stars",
@@ -22,6 +26,8 @@ export var trips = [
   {
     "code": "CLAR210621",
     "name": "Claire's Reef",
+    "category": "Diving",
+    "location": "Cozumel, Mexico",
     "length": "4 nights / 5 days",
     "start": "2021-06-21T08:00:00Z",
     "resort": "Coral Sands, 5 stars",

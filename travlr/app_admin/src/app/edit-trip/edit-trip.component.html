@@ -1,103 +1,139 @@
-<div class="col-md-4">
+<div class="col-md-6">
     <h2 class="text-center">Edit Trip</h2>
     <form *ngIf="editForm" [formGroup]="editForm" (ngSubmit)="onSubmit()">
 
-        <div class="form-group">
-            <label>Code:</label>
-            <input type="text" formControlName="code" readonly
-                placeholder="Code" class="form-control"
+        <div class="form-group mb-2">
+            <label for="code">Code:</label>
+            <input type="text" id="code" formControlName="code" readonly
+                placeholder="CANC270214" class="form-control"
                 [ngClass]="{ 'is-invalid': submitted && f['code'].errors }">
-            <div *ngIf="submitted && f['code'].errors">
+            <div *ngIf="submitted && f['code'].errors" class="text-danger">
                 <div *ngIf="f['code'].errors['required']">
                     Trip Code is required
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <label>Name:</label>
-            <input type="text" formControlName="name"
+        <div class="form-group mb-2">
+            <label for="name">Name:</label>
+            <input type="text" id="name" formControlName="name"
                 placeholder="Name" class="form-control"
                 [ngClass]="{ 'is-invalid': submitted && f['name'].errors }">
-            <div *ngIf="submitted && f['name'].errors">
+            <div *ngIf="submitted && f['name'].errors" class="text-danger">
                 <div *ngIf="f['name'].errors['required']">
                     Name is required
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <label>Length:</label>
-            <input type="text" formControlName="length"
-                placeholder="Length" class="form-control"
-                [ngClass]="{ 'is-invalid': submitted && f['length'].errors }">
-            <div *ngIf="submitted && f['length'].errors">
-                <div *ngIf="f['length'].errors['required']">
-                    Length is required
+        <div class="form-group mb-2">
+            <label for="category">Category:</label>
+            <select id="category" formControlName="category" class="form-select"
+                [ngClass]="{ 'is-invalid': submitted && f['category'].errors }">
+                <option value="">Choose one</option>
+                <option *ngFor="let item of categories" [value]="item">{{ item }}</option>
+            </select>
+            <div *ngIf="submitted && f['category'].errors" class="text-danger">
+                <div *ngIf="f['category'].errors['required']">
+                    Category is required
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <label>Start:</label>
-            <input type="date" formControlName="start"
+        <div class="form-group mb-2">
+            <label for="location">Location:</label>
+            <input type="text" id="location" formControlName="location"
+                placeholder="Cancun, Mexico" class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f['location'].errors }">
+            <div *ngIf="submitted && f['location'].errors" class="text-danger">
+                <div *ngIf="f['location'].errors['required']">
+                    Location is required
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="length">Length:</label>
+            <input type="text" id="length" formControlName="length"
+                placeholder="4 nights / 5 days" class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f['length'].errors }">
+            <div *ngIf="submitted && f['length'].errors" class="text-danger">
+                <div *ngIf="f['length'].errors['required']">
+                    Length is required
+                </div>
+                <div *ngIf="f['length'].errors['pattern']">
+                    Length must look like: 4 nights / 5 days
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="start">Start:</label>
+            <input type="date" id="start" formControlName="start"
                 placeholder="Start" class="form-control"
                 [ngClass]="{ 'is-invalid': submitted && f['start'].errors }">
-            <div *ngIf="submitted && f['start'].errors">
+            <div *ngIf="submitted && f['start'].errors" class="text-danger">
                 <div *ngIf="f['start'].errors['required']">
                     Date is required
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <label>Resort:</label>
-            <input type="text" formControlName="resort"
-                placeholder="Resort" class="form-control"
+        <div class="form-group mb-2">
+            <label for="resort">Resort:</label>
+            <input type="text" id="resort" formControlName="resort"
+                placeholder="Emerald Bay, 3 stars" class="form-control"
                 [ngClass]="{ 'is-invalid': submitted && f['resort'].errors }">
-            <div *ngIf="submitted && f['resort'].errors">
+            <div *ngIf="submitted && f['resort'].errors" class="text-danger">
                 <div *ngIf="f['resort'].errors['required']">
                     Resort is required
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <label>Per Person:</label>
-            <input type="text" formControlName="perPerson"
-                placeholder="Perperson" class="form-control"
+        <div class="form-group mb-2">
+            <label for="perPerson">Per Person:</label>
+            <input type="text" id="perPerson" formControlName="perPerson"
+                placeholder="799.00" class="form-control"
                 [ngClass]="{ 'is-invalid': submitted && f['perPerson'].errors }">
-            <div *ngIf="submitted && f['perPerson'].errors">
+            <div *ngIf="submitted && f['perPerson'].errors" class="text-danger">
                 <div *ngIf="f['perPerson'].errors['required']">
                     Per Person is required
+                </div>
+                <div *ngIf="f['perPerson'].errors['pattern']">
+                    Per Person must be a price such as 799.00
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <label>Image Name:</label>
-            <input type="text" formControlName="image"
-                placeholder="Image" class="form-control"
+        <div class="form-group mb-2">
+            <label for="image">Image Name:</label>
+            <select id="image" formControlName="image" class="form-select"
                 [ngClass]="{ 'is-invalid': submitted && f['image'].errors }">
-            <div *ngIf="submitted && f['image'].errors">
+                <option value="">Choose one</option>
+                <option *ngFor="let item of images" [value]="item">{{ item }}</option>
+            </select>
+            <div *ngIf="submitted && f['image'].errors" class="text-danger">
                 <div *ngIf="f['image'].errors['required']">
                     Image Name is required
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <label>Description:</label>
-            <input type="text" formControlName="description"
+        <div class="form-group mb-2">
+            <label for="description">Description:</label>
+            <textarea id="description" formControlName="description" rows="5"
                 placeholder="Description" class="form-control"
-                [ngClass]="{ 'is-invalid': submitted && f['description'].errors }">
-            <div *ngIf="submitted && f['description'].errors">
+                [ngClass]="{ 'is-invalid': submitted && f['description'].errors }"></textarea>
+            <div *ngIf="submitted && f['description'].errors" class="text-danger">
                 <div *ngIf="f['description'].errors['required']">
                     Description is required
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-info">Save</button>
+        <div role="alert" *ngIf="formError" class="alert alert-danger">{{ formError }}</div>
+        <button type="submit" class="btn btn-info mb-4">Save</button>
+        <a routerLink="/" class="btn btn-secondary mb-4 ms-2">Cancel</a>
     </form>
 </div>

@@ -1,0 +1,20 @@
+<div class="box">
+	<div>
+		<div class="body" id="account">
+			<h1>Login</h1>
+			<form class="panel" action="/login" method="post">
+				{{#if error}}<p class="error" role="alert">{{error}}</p>{{/if}}
+				<input type="hidden" name="next" value="{{next}}">
+				<label for="email">Email:</label>
+				<input type="email" id="email" name="email" value="{{email}}" autocomplete="username" required>
+				<label for="password">Password:</label>
+				<input type="password" id="password" name="password" autocomplete="current-password" required>
+				<div>
+					<button type="submit" class="button">Login</button>
+					<a href="/contact">Forgot password?</a>
+				</div>
+			</form>
+			<p>New to Travlr Getaways? <a href="/signup?next={{next}}">Sign up</a> for an account to book a trip.</p>
+		</div>
+	</div>
+</div>

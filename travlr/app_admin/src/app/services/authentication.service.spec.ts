@@ -44,8 +44,8 @@ describe('AuthenticationService', () => {
   });
 
   it('reads a name with accents', () => {
-    service.saveToken(mockToken(3600, 'José Peña'));
-    expect(service.getCurrentUser().name).toBe('José Peña');
+    service.saveToken(mockToken(3600, 'Jos\u00e9 Pe\u00f1a'));
+    expect(service.getCurrentUser().name).toBe('Jos\u00e9 Pe\u00f1a');
   });
 
   it('is logged out when the token has expired', () => {
@@ -59,24 +59,23 @@ describe('AuthenticationService', () => {
   });
 
   it('login saves the token and logout removes it', () => {
-    service.login(user, 'MockPass1').subscribe();
+    service.login(user.email, 'MockPass1').subscribe();
     httpMock.expectOne('http://localhost:3000/api/login').flush({ token: mockToken() });
     expect(service.isLoggedIn()).toBe(true);
     service.logout();
     expect(service.isLoggedIn()).toBe(false);
   });
 
-  it('register saves the token', () => {
-    service.register(user, 'MockPass1').subscribe();
-    httpMock.expectOne('http://localhost:3000/api/register').flush({ token: mockToken() });
-    expect(service.isLoggedIn()).toBe(true);
+  it('does not count a customer token as logged in', () => {
+    service.saveToken(mockToken(3600, 'Mock Customer', 'customer'));
+    expect(service.isLoggedIn()).toBe(false);
   });
 
   it('a failed login saves nothing', () => {
     let status = 0;
-    service.login(user, 'WrongPass1').subscribe({ error: error => status = error.status });
+    service.login(user.email, 'WrongPass1').subscribe({ error: error => status = error.status });
     httpMock.expectOne('http://localhost:3000/api/login')
-      .flush({ message: 'Incorrect password.' }, { status: 401, statusText: 'Unauthorized' });
+      .flush({ message: 'Incorrect email or password' }, { status: 401, statusText: 'Unauthorized' });
     expect(status).toBe(401);
     expect(service.isLoggedIn()).toBe(false);
   });

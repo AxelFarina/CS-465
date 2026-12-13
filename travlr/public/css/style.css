@@ -543,3 +543,181 @@ hr {
 #connect a.googleplus:hover {
 	background-position: 0 -197px;
 }
+/*------------------------------ TRAVLR GETAWAYS ------------------------------*/
+/** Header **/
+#greeting {
+	color: #5a4535;
+	float: right;
+	margin: 40px 49px 0 0;
+}
+#navigation form {
+	margin: 0;
+}
+#navigation li button {
+	background: none;
+	border: 0;
+	color: #fff;
+	cursor: pointer;
+	font: bold 14px/48px Arial, Helvetica, sans-serif;
+	height: 49px;
+	padding: 0;
+	text-transform: uppercase;
+	width: 100%;
+}
+#navigation li button:hover {
+	color: #e4e1bd;
+}
+/** Buttons and messages **/
+.button {
+	background-color: #2c7d72;
+	border: 1px solid #316e66;
+	border-radius: 2px;
+	color: #fff;
+	cursor: pointer;
+	display: inline-block;
+	font: 16px/20px "Times New Roman", Times, serif;
+	padding: 6px 16px;
+	text-decoration: none;
+}
+.button:hover {
+	background-color: #316e66;
+}
+button.link {
+	background: none;
+	border: 0;
+	color: #5a4535;
+	cursor: pointer;
+	font: 15px "Times New Roman", Times, serif;
+	padding: 6px;
+	text-decoration: underline;
+}
+#contents p.error, #contents p.success, #contents p.message {
+	border: 1px solid #b7b7b7;
+	margin-bottom: 20px;
+	padding: 6px 12px;
+}
+#contents p.error {
+	background-color: #fbe4df;
+	border-color: #a3301c;
+	color: #7c2111;
+}
+#contents p.success {
+	background-color: #e0f1ee;
+	border-color: #2c7d72;
+	color: #1d5049;
+}
+/** Search, tabs, and forms **/
+form.search {
+	color: #5a4535;
+	font-size: 16px;
+	margin-bottom: 24px;
+}
+form.search label {
+	margin-right: 14px;
+}
+form.search input, form.search select, form.panel input {
+	border: 1px solid #5a4535;
+	border-radius: 2px;
+	font: 16px/20px "Times New Roman", Times, serif;
+	padding: 5px;
+}
+form.search input[type=number] {
+	width: 90px;
+}
+form.search a, form.panel a, #trip a {
+	color: #5a4535;
+}
+#trip a.button {
+	color: #fff;
+}
+form.inline {
+	display: inline;
+}
+ul.tabs {
+	border-bottom: 1px solid #2c7d72;
+	list-style: none;
+	margin: 0 0 10px;
+	overflow: hidden;
+	padding: 0;
+}
+ul.tabs li {
+	float: left;
+	margin-right: 4px;
+}
+ul.tabs li a {
+	background-color: #e8e2d6;
+	color: #5a4535;
+	display: block;
+	padding: 8px 16px;
+	text-decoration: none;
+}
+ul.tabs li.selected a {
+	background-color: #2c7d72;
+	color: #fff;
+}
+form.panel {
+	background-color: #f4f0e8;
+	border: 1px solid #b7b7b7;
+	color: #5a4535;
+	display: grid;
+	font-size: 16px;
+	gap: 14px;
+	grid-template-columns: 160px 300px;
+	justify-content: center;
+	margin-bottom: 24px;
+	padding: 30px;
+}
+form.panel > label {
+	line-height: 32px;
+	text-align: right;
+}
+form.panel > div {
+	grid-column: 2;
+}
+form.panel > p {
+	grid-column: 1 / 3;
+	margin: 0;
+}
+/** Trip details **/
+#trip {
+	margin-bottom: 24px;
+	overflow: hidden;
+}
+#trip > img {
+	border: 1px solid #2c9688;
+	float: right;
+	margin-left: 20px;
+}
+table.facts {
+	border-collapse: collapse;
+	color: #5a4535;
+	font-size: 16px;
+	margin-bottom: 18px;
+}
+table.facts th {
+	font-weight: normal;
+	padding: 4px 18px 4px 2px;
+	text-align: left;
+	vertical-align: top;
+	white-space: nowrap;
+}
+table.facts td {
+	padding: 4px 0;
+}
+#contents p.facts {
+	line-height: 24px;
+	padding-bottom: 12px;
+}
+#contents #sites li h2 {
+	margin-bottom: 12px;
+}
+#contents #sites li {
+	padding-bottom: 20px;
+}
+#foods li img {
+	display: block;
+	margin-bottom: 12px;
+}
+#contact h1, #contact h2 {
+	clear: none;
+}

@@ -1,0 +1,27 @@
+<h2 class="my-3">Reservations</h2>
+<div role="alert" *ngIf="formError" class="alert alert-danger">{{ formError }}</div>
+<p *ngIf="loaded && !reservations.length">No customer has booked a trip yet.</p>
+<table *ngIf="reservations.length" class="table align-middle">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Trip</th>
+            <th>Start</th>
+            <th>Travelers</th>
+            <th>Total</th>
+            <th>Booked on</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let reservation of reservations">
+            <td>{{ reservation.user?.name }}<br><small>{{ reservation.user?.email }}</small></td>
+            <td>{{ reservation.trip?.name }}<br><small>{{ reservation.trip?.code }}</small></td>
+            <td>{{ reservation.trip?.start | date:'mediumDate':'UTC' }}</td>
+            <td>{{ reservation.travelers }}</td>
+            <td>{{ reservation.total | currency:'USD':'symbol' }}</td>
+            <td>{{ reservation.bookedOn | date:'mediumDate' }}</td>
+            <td><button (click)="cancelReservation(reservation)" class="btn btn-danger btn-sm">Cancel</button></td>
+        </tr>
+    </tbody>
+</table>

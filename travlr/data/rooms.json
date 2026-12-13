@@ -1,0 +1,5 @@
+[
+    { "name": "First Class Room", "image": "first-class.jpg", "rate": 220, "description": "A private garden room with a king bed, high ceilings, and glass on three sides. Curtains close all the way around for the mornings you want to sleep in." },
+    { "name": "Deluxe Room", "image": "deluxe.jpg", "rate": 150, "description": "A queen room with its own covered day bed in the garden. Good for couples who plan to spend more time outside than in." },
+    { "name": "Suite Room", "image": "suite.jpg", "rate": 180, "description": "A thatched bungalow with a canopy bed, a sitting area, and a wide window facing the water." }
+]

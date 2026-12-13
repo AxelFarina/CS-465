@@ -1,30 +1,41 @@
 			<div id="header">
 				<div id="logo">
-					<a href="index.html"><img src="images/logo.png" alt="LOGO" height="100" width="200"></a>
+					<a href="/"><img src="/images/logo.png" alt="Travlr Getaways" height="100" width="200"></a>
 				</div>
+				{{#if user}}
+				<p id="greeting">Signed in as {{user.name}}</p>
+				{{/if}}
 				<div id="navigation">
 					<ul>
-						<li>
-							<a href="index.html">Home</a>
+						<li{{#if (eq page "home")}} class="selected"{{/if}}>
+							<a href="/">Home</a>
 						</li>
-						<li class="selected">
+						<li{{#if (eq page "travel")}} class="selected"{{/if}}>
 							<a href="/travel">Travel</a>
 						</li>
-						<li>
-							<a href="rooms.html">Rooms</a>
+						<li{{#if (eq page "news")}} class="selected"{{/if}}>
+							<a href="/news">News</a>
 						</li>
-						<li>
-							<a href="meals.html">Meals</a>
+						{{#if user}}
+						<li{{#if (eq page "reservations")}} class="selected"{{/if}}>
+							<a href="/reservations">Reservations</a>
 						</li>
+						{{/if}}
 						<li>
-							<a href="news.html">News</a>
+							<a href="{{adminUrl}}">Admin</a>
 						</li>
+						<li{{#if (eq page "checkout")}} class="selected"{{/if}}>
+							<a href="/checkout">Checkout</a>
+						</li>
+						{{#if user}}
 						<li>
-							<a href="about.html">About</a>
+							<form action="/logout" method="post"><button type="submit">Logout</button></form>
 						</li>
-						<li>
-							<a href="contact.html">Contact</a>
+						{{else}}
+						<li{{#if (eq page "login")}} class="selected"{{/if}}>
+							<a href="/login">Login</a>
 						</li>
+						{{/if}}
 					</ul>
 				</div>
 			</div>

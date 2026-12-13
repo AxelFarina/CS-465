@@ -1,0 +1,33 @@
+<div class="box">
+	<div>
+		<div class="body">
+			<p><a href="/travel">&lt; Back to all trips</a></p>
+			<h1>{{trip.name}}</h1>
+			<div id="trip">
+				<img src="/images/{{trip.image}}" alt="{{trip.name}}">
+				<table class="facts">
+					<tr><th>Trip code</th><td>{{trip.code}}</td></tr>
+					<tr><th>Location</th><td>{{trip.location}}</td></tr>
+					<tr><th>Resort</th><td>{{trip.resort}}</td></tr>
+					<tr><th>Length</th><td>{{trip.length}}</td></tr>
+					<tr><th>Start</th><td>{{longDate trip.start}}</td></tr>
+					<tr><th>Per person</th><td>{{money trip.perPerson}}</td></tr>
+				</table>
+				{{#if trip.departed}}
+				<p class="message">This trip has already departed, so it can't be booked.</p>
+				{{else}}
+				<form class="search" action="/checkout" method="post">
+					<input type="hidden" name="tripCode" value="{{trip.code}}">
+					<label>Travelers
+						<select name="travelers">
+							{{#each travelers}}<option>{{this}}</option>{{/each}}
+						</select>
+					</label>
+					<button type="submit" class="button">Book this trip</button>
+				</form>
+				{{/if}}
+			</div>
+			{{{trip.description}}}
+		</div>
+	</div>
+</div>

@@ -13,7 +13,7 @@ describe('NavbarComponent', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [NavbarComponent],
-      providers: [provideRouter([]), provideHttpClient()]
+      providers: [provideRouter([{ path: '**', children: [] }]), provideHttpClient()]
     }).compileComponents();
 
     fixture = TestBed.createComponent(NavbarComponent);
@@ -26,6 +26,7 @@ describe('NavbarComponent', () => {
     fixture.detectChanges();
     expect(el.textContent).toContain('Log In');
     expect(el.textContent).not.toContain('Log Out');
+    expect(el.textContent).not.toContain('Customers');
     expect(el.querySelector('.navbar-end a')?.getAttribute('href')).toBe('/login');
   });
 
@@ -33,6 +34,8 @@ describe('NavbarComponent', () => {
     localStorage.setItem('travlr-token', mockToken());
     fixture.detectChanges();
     expect(el.textContent).not.toContain('Log In');
+    expect(el.textContent).toContain('Reservations');
+    expect(el.textContent).toContain('Customers');
     el.querySelector<HTMLElement>('.navbar-end a')?.click();
     expect(localStorage.getItem('travlr-token')).toBeNull();
   });

@@ -37,12 +37,13 @@ export class AuthenticationService {
     this.storage.removeItem('travlr-token');
   }
 
-  // Boolean to determine if we are logged in and the token is
-  // still valid. Even if we have a token we will still have to
-  // reauthenticate if the token has expired
+  // Boolean to determine if an administrator is logged in and the token
+  // is still valid. Even if we have a token we will still have to
+  // reauthenticate if the token has expired. The API checks the role
+  // again on every call, this only decides what the pages show.
   public isLoggedIn(): boolean {
     const payload = this.getPayload();
-    return payload !== null && payload.exp > (Date.now() / 1000);
+    return payload !== null && payload.role === 'admin' && payload.exp > (Date.now() / 1000);
   }
 
   // Retrieve the current user. This function should only be called
@@ -50,22 +51,14 @@ export class AuthenticationService {
   // isLoggedIn.
   public getCurrentUser(): User {
     const { email, name } = this.getPayload();
-    return { email, name } as User;
+    return { email, name };
   }
 
   // Login method that leverages the login method in tripDataService.
   // The token is saved as soon as the API answers. The caller subscribes,
   // so the login page knows right away if the login worked or failed.
-  public login(user: User, passwd: string): Observable<AuthResponse> {
-    return this.tripDataService.login(user, passwd)
-      .pipe(tap((value: AuthResponse) => this.handleAuthResponse(value)));
-  }
-
-  // Register method that leverages the register method in tripDataService.
-  // The API logs a new user in immediately upon registration, so this
-  // works the same way as login.
-  public register(user: User, passwd: string): Observable<AuthResponse> {
-    return this.tripDataService.register(user, passwd)
+  public login(email: string, passwd: string): Observable<AuthResponse> {
+    return this.tripDataService.login(email, passwd)
       .pipe(tap((value: AuthResponse) => this.handleAuthResponse(value)));
   }
 

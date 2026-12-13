@@ -1,0 +1,32 @@
+<h2 class="my-3">Customers</h2>
+<div role="alert" *ngIf="formError" class="alert alert-danger">{{ formError }}</div>
+<p *ngIf="loaded && !customers.length">No customers have signed up yet.</p>
+<table *ngIf="customers.length" class="table align-middle">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let customer of customers">
+            <ng-container *ngIf="editing?._id === customer._id; else showRow">
+                <td><input type="text" [(ngModel)]="editing!.name" class="form-control" aria-label="Name"></td>
+                <td><input type="email" [(ngModel)]="editing!.email" class="form-control" aria-label="Email"></td>
+                <td>
+                    <button (click)="saveCustomer()" class="btn btn-info btn-sm">Save</button>
+                    <button (click)="editing = null" class="btn btn-secondary btn-sm ms-2">Cancel</button>
+                </td>
+            </ng-container>
+            <ng-template #showRow>
+                <td>{{ customer.name }}</td>
+                <td>{{ customer.email }}</td>
+                <td>
+                    <button (click)="editCustomer(customer)" class="btn btn-info btn-sm">Edit</button>
+                    <button (click)="deleteCustomer(customer)" class="btn btn-danger btn-sm ms-2">Delete</button>
+                </td>
+            </ng-template>
+        </tr>
+    </tbody>
+</table>

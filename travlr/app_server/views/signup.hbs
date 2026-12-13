@@ -1,0 +1,28 @@
+<div class="box">
+	<div>
+		<div class="body" id="account">
+			<h1>Sign Up</h1>
+			<form class="panel" action="/signup" method="post">
+				{{#if error}}<p class="error" role="alert">{{error}}</p>{{/if}}
+				<input type="hidden" name="next" value="{{next}}">
+				<label for="name">* Name:</label>
+				<input type="text" id="name" name="name" value="{{name}}" autocomplete="name" required>
+				<label for="email">* Email:</label>
+				<input type="email" id="email" name="email" value="{{email}}" autocomplete="username" required>
+				<label for="password">* Password:</label>
+				<input type="password" id="password" name="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required>
+				<label for="password2">* Re-type password:</label>
+				<input type="password" id="password2" name="password2" minlength="8" autocomplete="new-password" required>
+				<div>
+					<input type="checkbox" id="agree" name="agree" value="yes" required>
+					<label for="agree">I agree to the <a href="/terms">Terms of Use</a> and <a href="/terms#privacy">Privacy Policy</a>.</label>
+				</div>
+				<div>
+					<button type="submit" class="button">Sign up</button>
+					<a href="/about">Learn more</a>
+				</div>
+			</form>
+			<p>Already have an account? <a href="/login?next={{next}}">Log in</a>.</p>
+		</div>
+	</div>
+</div>

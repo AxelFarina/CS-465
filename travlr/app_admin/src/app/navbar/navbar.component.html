@@ -7,16 +7,20 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
+      <div class="navbar-nav" *ngIf="isLoggedIn()">
         <a class="nav-link" routerLink="/" routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Trips</a>
+        <a class="nav-link" routerLink="/reservations" routerLinkActive="active"
+            ariaCurrentWhenActive="page">Reservations</a>
+        <a class="nav-link" routerLink="/customers" routerLinkActive="active"
+            ariaCurrentWhenActive="page">Customers</a>
       </div>
     </div>
     <div class="navbar-end">
       <a class="nav-item" routerLink="/login" *ngIf="!isLoggedIn()">
         <span class="has-icon-left">Log In</span>
       </a>
-      <a class="nav-item active" routerLink="/" (click)="onLogout()" *ngIf="isLoggedIn()">
+      <a class="nav-item active" routerLink="/login" (click)="onLogout()" *ngIf="isLoggedIn()">
         <span class="has-icon-left">Log Out</span>
       </a>
     </div>

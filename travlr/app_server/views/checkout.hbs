@@ -1,0 +1,35 @@
+<div class="box">
+	<div>
+		<div class="body">
+			<h1>Checkout</h1>
+			{{#if error}}<p class="error" role="alert">{{error}}</p>{{/if}}
+			{{#if trip}}
+			<div id="trip">
+				<img src="/images/{{trip.image}}" alt="{{trip.name}}">
+				<h2>{{trip.name}}</h2>
+				<table class="facts">
+					<tr><th>Location</th><td>{{trip.location}}</td></tr>
+					<tr><th>Resort</th><td>{{trip.resort}}</td></tr>
+					<tr><th>Start</th><td>{{longDate trip.start}}, {{trip.length}}</td></tr>
+					<tr><th>Travelers</th><td>{{travelers}} at {{money trip.perPerson}} each</td></tr>
+					<tr><th>Total</th><td><strong>{{money total}}</strong></td></tr>
+				</table>
+				{{#if user}}
+				<form class="inline" action="/reservations" method="post">
+					<button type="submit" class="button">Confirm reservation</button>
+				</form>
+				{{else}}
+				<a class="button" href="/login?next=/checkout">Log in to finish</a>
+				<a href="/signup?next=/checkout">or sign up</a>
+				{{/if}}
+				<form class="inline" action="/checkout/clear" method="post">
+					<button type="submit" class="link">Remove trip</button>
+				</form>
+			</div>
+			<p>You won't be charged online. A travel agent will contact you to take payment.</p>
+			{{else}}
+			<p>There is no trip to check out. <a href="/travel">Find a trip</a> and choose Book this trip.</p>
+			{{/if}}
+		</div>
+	</div>
+</div>

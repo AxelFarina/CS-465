@@ -14,14 +14,19 @@ var logger = require('morgan');
 
 // Define routers
 var indexRouter = require('./app_server/routes/index');
-var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
+var accountRouter = require('./app_server/routes/account');
+var bookingRouter = require('./app_server/routes/booking');
 var apiRouter = require('./app_api/routes/index');
 
 var handlebars = require('hbs');
+var helpers = require('./app_server/config/helpers');
+var { loadUser } = require('./app_server/config/session');
 
-// Bring in the database
-require('./app_api/models/db');
+// Bring in the database, and make sure it has an administrator
+var database = require('./app_api/models/db');
+var ensureAdmin = require('./app_api/config/admin');
+database.connection.once('connected', ensureAdmin);
 
 // Wire in our authentication module
 var passport = require('passport');
@@ -35,7 +40,10 @@ app.set('views', path.join(__dirname, 'app_server', 'views'));
 // register handlebars partials (https://www.npmjs.com/package/hbs)
 handlebars.registerPartials(__dirname + '/app_server/views/partials');
 
+handlebars.registerHelper(helpers);
+
 app.set('view engine', 'hbs');
+app.set('view options', { layout: 'layouts/layout' });
 
 app.use(logger('dev'));
 app.use(express.json());
@@ -53,10 +61,19 @@ app.use('/api', (req, res, next) => {
 });
 
 // wire-up routes to controllers
-app.use('/', indexRouter);
-app.use('/users', usersRouter);
-app.use('/travel', travelRouter);
 app.use('/api', apiRouter);
+
+// Unknown API addresses answer in JSON like the rest of the API
+app.use('/api', (req, res) => {
+  res.status(404).json({ message: 'API endpoint not found' });
+});
+
+// The customer pages need to know who is signed in
+app.use(loadUser);
+app.use('/', indexRouter);
+app.use('/', accountRouter);
+app.use('/', bookingRouter);
+app.use('/travel', travelRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
@@ -81,7 +98,12 @@ app.use(function(err, req, res, next) {
 
   // render the error page
   res.status(err.status || 500);
-  res.render('error');
+
+  // A bad API request, such as broken JSON, gets a JSON answer
+  if (req.originalUrl.startsWith('/api')) {
+    return res.json({ message: err.message });
+  }
+  res.render('error', { title: 'Error', notFound: err.status === 404 });
 });
 
 module.exports = app;

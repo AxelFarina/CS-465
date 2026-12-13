@@ -1,0 +1,16 @@
+<div class="box">
+	<div>
+		<div class="body">
+			<h1>Meals</h1>
+			<ul id="foods">
+				{{#each meals}}
+				<li>
+					<h2>{{this.name}}</h2>
+					<img src="/images/{{this.image}}" alt="{{this.name}}" height="169" width="780">
+					<p>{{this.description}}</p>
+				</li>
+				{{/each}}
+			</ul>
+		</div>
+	</div>
+</div>

@@ -1,10 +1,5 @@
-export class User {
-    email: string;
-    name: string;
-
-    constructor()
-    {
-        this.email = '';
-        this.name = '';
-    }
+export interface User {
+    _id?: string, // Internal primary key in MongoDB
+    email: string,
+    name: string
 }

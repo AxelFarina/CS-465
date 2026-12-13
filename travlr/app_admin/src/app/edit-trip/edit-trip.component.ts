@@ -1,14 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from "@angular/forms";
 import { TripDataService } from '../services/trip-data.service';
+import { categories, images, lengthPattern, pricePattern } from '../data/trip-options';
+import { errorMessage } from '../utils/error-message';
 import { Trip } from '../models/trip';
 
 @Component({
   selector: 'app-edit-trip',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './edit-trip.component.html',
   styleUrl: './edit-trip.component.css'
 })
@@ -18,6 +20,9 @@ export class EditTripComponent implements OnInit {
   public editForm!: FormGroup;
   trip!: Trip;
   submitted = false;
+  formError: string = '';
+  categories = categories;
+  images = images;
   message : string = '';
 
   constructor(
@@ -43,10 +48,12 @@ export class EditTripComponent implements OnInit {
       _id: [],
       code: [tripCode, Validators.required],
       name: ['', Validators.required],
-      length: ['', Validators.required],
+      category: ['', Validators.required],
+      location: ['', Validators.required],
+      length: ['', [Validators.required, Validators.pattern(lengthPattern)]],
       start: ['', Validators.required],
       resort: ['', Validators.required],
-      perPerson: ['', Validators.required],
+      perPerson: ['', [Validators.required, Validators.pattern(pricePattern)]],
       image: ['', Validators.required],
       description: ['', Validators.required]
     })
@@ -58,6 +65,7 @@ export class EditTripComponent implements OnInit {
           if(!value || value.length === 0)
           {
             this.message = 'No Trip Retrieved!';
+            this.formError = this.message;
           }
           else{
             // The date picker wants yyyy-MM-dd, but the database sends a full
@@ -73,7 +81,8 @@ export class EditTripComponent implements OnInit {
           console.log(this.message);
         },
         error: (error: any) => {
-          console.log('Error: ' + error);
+          console.log('Error: ' + error.message);
+          this.formError = errorMessage(error);
         }
       })
   }
@@ -81,6 +90,7 @@ export class EditTripComponent implements OnInit {
   public onSubmit()
   {
     this.submitted = true;
+    this.formError = '';
 
     if(this.editForm.valid)
     {
@@ -91,7 +101,8 @@ export class EditTripComponent implements OnInit {
           this.router.navigate(['']);
         },
         error: (error: any) => {
-          console.log('Error: ' + error);
+          console.log('Error: ' + error.message);
+          this.formError = errorMessage(error);
         }
       })
     }

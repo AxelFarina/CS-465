@@ -5,6 +5,8 @@ const jwt = require('jsonwebtoken'); // Enable JSON Web Tokens
 // This is where we import the controllers we will route
 const tripsController = require('../controllers/trips');
 const authController = require('../controllers/authentication');
+const reservationsController = require('../controllers/reservations');
+const usersController = require('../controllers/users');
 
 // Method to authenticate our JWT
 // Only a valid token reaches next(). Every other case ends here with a 401,
@@ -43,6 +45,17 @@ function authenticateJWT(req, res, next) {
     });
 }
 
+// Method to let only administrators through. It runs after authenticateJWT.
+// 401 means "log in first", 403 means "your account may not do this".
+function requireAdmin(req, res, next) {
+    if (req.auth.role !== 'admin') {
+        return res
+            .status(403)
+            .json({ message: 'Administrator account required' });
+    }
+    next();
+}
+
 // define route for registration endpoint
 router
     .route('/register')
@@ -57,7 +70,7 @@ router
 router
     .route('/trips')
     .get(tripsController.tripsList) // GET Method routes tripList
-    .post(authenticateJWT, tripsController.tripsAddTrip); // POST Method Adds a Trip
+    .post(authenticateJWT, requireAdmin, tripsController.tripsAddTrip); // POST Method Adds a Trip
 
 // GET Method routes tripsFindByCode - requires parameter
 // PUT Method routes tripsUpdateTrip - requires parameter
@@ -65,7 +78,27 @@ router
 router
     .route('/trips/:tripCode')
     .get(tripsController.tripsFindByCode)
-    .put(authenticateJWT, tripsController.tripsUpdateTrip)
-    .delete(authenticateJWT, tripsController.tripsDeleteTrip);
+    .put(authenticateJWT, requireAdmin, tripsController.tripsUpdateTrip)
+    .delete(authenticateJWT, requireAdmin, tripsController.tripsDeleteTrip);
+
+// define routes for our reservations endpoints - any signed-in user
+router
+    .route('/reservations')
+    .get(authenticateJWT, reservationsController.reservationsList)
+    .post(authenticateJWT, reservationsController.reservationsAdd);
+
+router
+    .route('/reservations/:reservationId')
+    .delete(authenticateJWT, reservationsController.reservationsDelete);
+
+// define routes for our customer endpoints - administrators only
+router
+    .route('/users')
+    .get(authenticateJWT, requireAdmin, usersController.usersList);
+
+router
+    .route('/users/:userId')
+    .put(authenticateJWT, requireAdmin, usersController.usersUpdate)
+    .delete(authenticateJWT, requireAdmin, usersController.usersDelete);
 
 module.exports = router;

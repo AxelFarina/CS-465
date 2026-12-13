@@ -62,19 +62,12 @@ describe('TripDataService', () => {
 
   it('login sends POST /api/login and returns the token', () => {
     let token = '';
-    service.login({ name: 'Mock User', email: 'mock@travlr.test' }, 'MockPass1')
+    service.login('mock@travlr.test', 'MockPass1')
       .subscribe(value => token = value.token);
     const req = httpMock.expectOne('http://localhost:3000/api/login');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ name: 'Mock User', email: 'mock@travlr.test', password: 'MockPass1' });
+    expect(req.request.body).toEqual({ email: 'mock@travlr.test', password: 'MockPass1' });
     req.flush({ token: 'a.b.c' });
     expect(token).toBe('a.b.c');
-  });
-
-  it('register sends POST /api/register', () => {
-    service.register({ name: 'Mock User', email: 'mock@travlr.test' }, 'MockPass1').subscribe();
-    const req = httpMock.expectOne('http://localhost:3000/api/register');
-    expect(req.request.method).toBe('POST');
-    req.flush({ token: 'a.b.c' });
   });
 });

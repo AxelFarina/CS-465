@@ -10,16 +10,13 @@ passport.use(
         },
         async (username, password, done) => {
             try {
-                const q = await User.findOne({ email: username }).exec();
+                const q = await User.findOne({ email: username.trim().toLowerCase() }).exec();
 
-                if (!q) { // No user has this email
+                // One message for both cases, so nobody can use the login
+                // page to find out which emails have an account
+                if (!q || !q.validPassword(password)) {
                     return done(null, false, {
-                        message: 'Incorrect username.'
-                    });
-                }
-                if (!q.validPassword(password)) {
-                    return done(null, false, {
-                        message: 'Incorrect password.'
+                        message: 'Incorrect email or password'
                     });
                 }
                 return done(null, q);
