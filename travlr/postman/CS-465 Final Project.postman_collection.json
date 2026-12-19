@@ -11,11 +11,11 @@
     },
     {
       "key": "adminEmail",
-      "value": "admin@travlr.test"
+      "value": "admin@example.com"
     },
     {
       "key": "password",
-      "value": "ReefDiver2026!"
+      "value": "use-a-strong-password"
     },
     {
       "key": "customerName",

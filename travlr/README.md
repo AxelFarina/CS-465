@@ -39,5 +39,5 @@ Put the file in `public/images` and `app_admin/src/assets/images`, then add its 
 
 ## Tests
 
-- **API:** import `postman/CS-465 Final Project.postman_collection.json` into Postman and run the collection. Its `adminEmail` and `password` variables must match `.env`.
+- **API:** import `postman/CS-465 Final Project.postman_collection.json` into Postman and run the collection. Before you run it, set its `adminEmail` and `password` variables to `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env`.
 - **Admin site:** `npm test` in `app_admin`
